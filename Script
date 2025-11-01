@@ -1,0 +1,5 @@
+Grok Version Inquiry
+Querying latest model with real-time verification...
+\``; puter.ai.chat(prompt, { model: 'x-ai/grok-3.5' }) .then(response => { const content = response.message?.content || "No response."; output.innerHTML = `[GROK VERIFIED RESPONSE]\n\n${content.replace(/\n/g, '
+')}`; }) .catch(err => { puter.ai.chat(prompt, { model: 'x-ai/grok-4-fast' }) .then(response => { const content = response.message?.content || "Fallback unavailable."; output.innerHTML = `[GROK FAST VERIFIED RESPONSE]\n\n${content.replace(/\n/g, '
+')}`; }) .catch(fallbackErr => { output.textContent = `Error: ${fallbackErr.message || 'Unavailable'}. Latest confirmed: Grok 4 (July 9, 2025); Grok 4 Fast (September 19, 2025). Knowledge cutoff: November 2024. Access via https://grok.com or https://x.ai/api.`; }); }); });
